@@ -3,6 +3,8 @@
 WebAssembly (Go) と素の HTML / CSS / JavaScript で構築された、ブラウザ完結型のデータ編集・変換 Web アプリケーションです。
 [SRAUFactory/web-data-editor](https://github.com/SRAUFactory/web-data-editor) をベースに、npm/フロントエンドフレームワーク依存を排除し、Go 標準ライブラリによる堅牢なパースと GitHub Pages への静的配信を実現しています。
 
+AI エージェントで開発する場合は、[AGENTS.md](AGENTS.md) のルールに従ってください。
+
 ---
 
 ## 目的
