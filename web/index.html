@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Web Data Editor (Go WASM)</title>
+	<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+	<main>
+		<h1>Web Data Editor</h1>
+
+		<div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+		<div class="header-container">
+			<nav id="header-menu" class="header-menu" aria-label="ヘッダーメニュー"></nav>
+			<div id="form-container"></div>
+		</div>
+
+		<div id="main-content"></div>
+	</main>
+
+	<script src="./wasm_exec.js"></script>
+	<script type="module" src="./js/app.js"></script>
+</body>
+</html>
