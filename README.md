@@ -47,6 +47,7 @@ AI エージェントで開発する場合は、[AGENTS.md](AGENTS.md) のルー
 ├── testdata/           # 各種形式のテスト用サンプルデータ
 └── docs/
     └── spec/           # 仕様駆動開発 (SDD) 仕様書
+        ├── build.md             # ビルドツールと配信物仕様
         ├── features.md          # 機能一覧・UI挙動仕様
         └── wasm_js_boundary.md  # Go WASM - JS 境界インターフェース仕様
 ```
@@ -58,21 +59,27 @@ AI エージェントで開発する場合は、[AGENTS.md](AGENTS.md) のルー
 ### 必要な環境
 - `go.mod` に記載のバージョン以上
 
-### WASM バイナリのビルド
+### 配信物のビルド
+リポジトリのルートで以下を実行すると、マニュアル HTML 生成・WASM ビルド・`wasm_exec.js` コピー・配信物チェック・サイズ計測が一括で行われます（詳細は [docs/spec/build.md](docs/spec/build.md)）。
 ```bash
-GOOS=js GOARCH=wasm go build -o web/main.wasm ./cmd/wasm
+go run ./tools/build
 ```
 
-### wasm_exec.js の準備
-Go 公式ランタイムスクリプトを `web/` 配下に配置します。
+<details>
+<summary>内訳（個別コマンド）</summary>
+
 ```bash
+# 1. マニュアル HTML の生成
+go run ./tools/gen-manual -out web/manual.html
+
+# 2. WASM バイナリのビルド
+GOOS=js GOARCH=wasm go build -trimpath "-ldflags=-s -w" -o web/main.wasm ./cmd/wasm
+
+# 3. Go バージョンに一致する wasm_exec.js をコピー
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" web/
 ```
 
-### マニュアル HTML の生成
-```bash
-go run ./tools/gen-manual
-```
+</details>
 
 ### ローカルサーバーの起動
 ローカルで静的ファイルサーバーを起動して確認します (例: Python または Go)。
@@ -97,9 +104,7 @@ GitHub Actions を通じて `master` ブランチへのプッシュ時に自動�
 
 1. **Build**:
    - Go 環境のセットアップ
-   - `GOOS=js GOARCH=wasm` による `web/main.wasm` の生成
-   - `$(go env GOROOT)/lib/wasm/wasm_exec.js` の `web/` 配下へのコピー
-   - マニュアル Markdown から静的 HTML への事前ビルド
+   - `go run ./tools/build` による `web/` 配信物一式の生成（`manual.html`、`main.wasm`、`wasm_exec.js`）および検証
 2. **Deploy**:
    - `actions/upload-pages-artifact` により `web/` をアップロード
    - `actions/deploy-pages` により GitHub Pages へ配信
