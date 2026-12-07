@@ -176,6 +176,13 @@ h1 {
 	margin-top: 0;
 }
 
+.manual-frame {
+	width: 100%;
+	min-height: 70vh;
+	border: none;
+	display: block;
+}
+
 .table-wrapper {
 	overflow-x: auto;
 	background: #ffffff;

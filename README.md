@@ -69,6 +69,11 @@ Go 公式ランタイムスクリプトを `web/` 配下に配置します。
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" web/
 ```
 
+### マニュアル HTML の生成
+```bash
+go run ./tools/gen-manual
+```
+
 ### ローカルサーバーの起動
 ローカルで静的ファイルサーバーを起動して確認します (例: Python または Go)。
 ```bash

@@ -402,19 +402,13 @@ function opBtn(label, title, onClick) {
 	});
 }
 
-function renderManualPlaceholder() {
+function renderManualViewer() {
 	return el('section', { className: 'manual-container', 'aria-label': 'マニュアル' }, [
-		el('h2', { textContent: 'マニュアル' }),
-		el('p', {
-			textContent:
-				'マニュアル本文はフェーズ3（Markdown の HTML 事前生成）で組み込まれます。'
-		}),
-		el('ul', {}, [
-			el('li', { textContent: '新規作成: 行数・列数（1〜50）を指定して空の表を作成します。' }),
-			el('li', { textContent: 'ファイル読み込み: CSV / TSV / JSON ファイルを読み込んで編集します。' }),
-			el('li', { textContent: '表操作: ＋(挿入), -(削除), N(1からの連番採番), C(複製コピー)。' }),
-			el('li', { textContent: '保存: CSV / TSV / JSON / Markdown 形式で保存またはコピーします。' })
-		])
+		el('iframe', {
+			src: './manual.html',
+			className: 'manual-frame',
+			title: 'Web Data Editor マニュアル'
+		})
 	]);
 }
 
@@ -494,7 +488,7 @@ function renderDataTable() {
 function renderMainContent() {
 	clearChildren(dom.mainContent);
 	if (state.selectedMenu === 'manual') {
-		dom.mainContent.appendChild(renderManualPlaceholder());
+		dom.mainContent.appendChild(renderManualViewer());
 	} else {
 		dom.mainContent.appendChild(renderDataTable());
 	}
