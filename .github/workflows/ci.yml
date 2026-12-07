@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Go vet
+        run: go vet ./...
+
+      - name: Go test
+        run: go test -count=1 ./...
+
+      - name: Go vulnerability check
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+      - name: Build distribution and WASM
+        run: go run ./tools/build
+
+      - name: Check no innerHTML in web/
+        run: |
+          if grep -rn "innerHTML" web/; then
+            echo "Error: innerHTML is forbidden in web/"
+            exit 1
+          fi
+
+      - name: Verify no package.json
+        run: test ! -f package.json
+
+      - name: Run JS tests
+        run: node --test tests/js/*.test.mjs
